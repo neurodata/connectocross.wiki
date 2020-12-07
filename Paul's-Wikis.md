@@ -126,5 +126,31 @@ print(r) #throws error if it takes too long
 
 ## WormWiring Function Progress
 ```
-TBD
+import requests
+import json
+import pandas as pd
+import networkx as nx
+
+def pull_worm(url):
+    r = requests.get(url)
+    with open('temp.xlsx', 'wb') as x:
+        x.write(r.content)
+
+    ww_file = pd.ExcelFile('temp.xlsx')
+    t_and_l = pd.read_excel(ww_file, 'TITLE AND LEGEND')
+    hchem = pd.read_excel(ww_file, 'hermaphrodite chemical')
+    hgap_asym = pd.read_excel(ww_file, 'hermaphrodite gap jn asymmetric')
+    hgap_sym = pd.read_excel(ww_file, 'hermaphrodite gap jn symmetric')
+    mchem = pd.read_excel(ww_file, 'male chemical')
+    mgap_asym = pd.read_excel(ww_file, 'male gap jn asymmetric')
+    mgap_sym = pd.read_excel(ww_file, 'male gap jn symmetric')
+    dfs = [t_and_l, hchem, hgap_asym, hgap_sym, mchem, mgap_asym, mgap_sym]
+    return dfs
+
+def worm_wiring():
+    url = "https://wormwiring.org/si/SI%205%20Connectome%20adjacency%20matrices,%20corrected%20July%202020.xlsx"
+    dfs = pull_worm(url)
+    print(dfs)
+
+worm_wiring()
 ```
