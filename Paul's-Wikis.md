@@ -133,14 +133,18 @@ Created on Wed Dec  2 20:34:38 2020
 
 @author: pauladkisson
 
-Purpose: Pulls Data from WormWiring Site and stores as pandas dataframe.
+Purpose: Pulls Data from WormWiring Site and stores as json file(s).
 """
 import requests
 import json
 import pandas as pd
 import networkx as nx
 
-def pull_worm(url):
+def pull_xl_file(url):
+    '''
+    Takes a url to an excel file and outputs a list of pandas dataframes.
+    Each dataframe corresponds to a sheet in the excel file.
+    '''
     r = requests.get(url)
     with open('temp.xlsx', 'wb') as x:
         x.write(r.content)
@@ -151,7 +155,13 @@ def pull_worm(url):
         dfs.append(ww_file.parse(sheet))
     return dfs
 
-def worm_wiring():
+def pull_worm():
+    '''
+    Pulls all the excel files from the Worm Wiring website
+    outputs a dictionary, where the keys are the names of the excel files and
+    the values are lists of pandas dataframes corresponding to the sheets
+    from that file.
+    '''
     urls = {'connectome':"https://wormwiring.org/si/SI%205%20Connectome%20adjacency%20matrices,%20corrected%20July%202020.xlsx",
             'syn_adj':"https://wormwiring.org/si/SI%202%20Synapse%20adjacency%20matrices.xlsx",
             'syn_list':"https://wormwiring.org/si/SI%203%20Synapse%20lists.xlsx",
@@ -159,12 +169,17 @@ def worm_wiring():
             'cell_class':"https://wormwiring.org/si/SI%206%20Cell%20class%20lists.xlsx",
             'class_connectome':"https://wormwiring.org/si/SI%207%20Cell%20class%20connectome%20adjacency%20matrices,%20corrected%20July%202020.xlsx",
             'nerve&ganglion':"https://wormwiring.org/si/Adult%20and%20L4%20nerve%20ring%20neighbors.xlsx"}
-    dfs = {file : pull_worm(urls[file]) for file in urls}
+    dfs = {file : pull_xl_file(urls[file]) for file in urls}
     
     #Check progress
     for filename in dfs:
         print(filename)
         print(dfs[filename])
+    
+    return dfs
 
+def worm_wiring():
+    pull_worm()
+    
 worm_wiring()
 ```
