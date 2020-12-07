@@ -1,1 +1,0 @@
-A Sidebar for Paul's Wikis
