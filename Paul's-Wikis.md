@@ -126,6 +126,15 @@ print(r) #throws error if it takes too long
 
 ## WormWiring Function Progress
 ```
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Created on Wed Dec  2 20:34:38 2020
+
+@author: pauladkisson
+
+Purpose: Pulls Data from WormWiring Site and stores as pandas dataframe.
+"""
 import requests
 import json
 import pandas as pd
@@ -137,20 +146,25 @@ def pull_worm(url):
         x.write(r.content)
 
     ww_file = pd.ExcelFile('temp.xlsx')
-    t_and_l = pd.read_excel(ww_file, 'TITLE AND LEGEND')
-    hchem = pd.read_excel(ww_file, 'hermaphrodite chemical')
-    hgap_asym = pd.read_excel(ww_file, 'hermaphrodite gap jn asymmetric')
-    hgap_sym = pd.read_excel(ww_file, 'hermaphrodite gap jn symmetric')
-    mchem = pd.read_excel(ww_file, 'male chemical')
-    mgap_asym = pd.read_excel(ww_file, 'male gap jn asymmetric')
-    mgap_sym = pd.read_excel(ww_file, 'male gap jn symmetric')
-    dfs = [t_and_l, hchem, hgap_asym, hgap_sym, mchem, mgap_asym, mgap_sym]
+    dfs = []
+    for sheet in ww_file.sheet_names:
+        dfs.append(ww_file.parse(sheet))
     return dfs
 
 def worm_wiring():
-    url = "https://wormwiring.org/si/SI%205%20Connectome%20adjacency%20matrices,%20corrected%20July%202020.xlsx"
-    dfs = pull_worm(url)
-    print(dfs)
+    urls = {'connectome':"https://wormwiring.org/si/SI%205%20Connectome%20adjacency%20matrices,%20corrected%20July%202020.xlsx",
+            'syn_adj':"https://wormwiring.org/si/SI%202%20Synapse%20adjacency%20matrices.xlsx",
+            'syn_list':"https://wormwiring.org/si/SI%203%20Synapse%20lists.xlsx",
+            'cell_lists':"https://wormwiring.org/si/SI%204%20Cell%20lists.xlsx",
+            'cell_class':"https://wormwiring.org/si/SI%206%20Cell%20class%20lists.xlsx",
+            'class_connectome':"https://wormwiring.org/si/SI%207%20Cell%20class%20connectome%20adjacency%20matrices,%20corrected%20July%202020.xlsx",
+            'nerve&ganglion':"https://wormwiring.org/si/Adult%20and%20L4%20nerve%20ring%20neighbors.xlsx"}
+    dfs = {file : pull_worm(urls[file]) for file in urls}
+    
+    #Check progress
+    for filename in dfs:
+        print(filename)
+        print(dfs[filename])
 
 worm_wiring()
 ```
