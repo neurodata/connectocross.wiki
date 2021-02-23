@@ -16,3 +16,9 @@
     - ex. 1
 - 'Hemisphere' : Hemisphere of the brain where node is located
     - ex. 'Left' or 'Right'
+
+## Edge Attributes
+- '(continNum, EMseries)' : Unique tuple identifier for each edge
+    - ex. (920, 'N2W')
+- 'sections' : Number of sections that the edge traverses
+    - ex. 1
