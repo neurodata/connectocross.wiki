@@ -14,8 +14,10 @@
     - ex. 'SENSORY NEURONS'
 - 'cell_type1' : Second-most general cell type
     - ex. 1
-- 'Hemisphere' : Hemisphere of the brain where node is located
-    - ex. 'Left' or 'Right'
+- 'hemisphere' : Hemisphere of the brain where node is located
+    - ex. 'left' or 'right'
+- 'dorsoventral' : Anatomical location information along dorsal/ventral axis
+    - ex. 'dorsal' or 'ventral'
 
 ## Edge Attributes
 - '(continNum, EMseries)' : Unique tuple identifier for each edge
