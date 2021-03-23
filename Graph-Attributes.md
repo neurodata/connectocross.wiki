@@ -8,8 +8,10 @@
     - ex. 'Chemical', 'Asymmetric Gap Junction', or 'Symmetric Gap Junction'
 
 ## Node Attributes
-- 'ID' : Unique identifier for each node
-    - ex. 'I1L'
+- node index : Unique identifier for each node - standardized across different graphs as much as possible
+    - ex. 'dBWMR1' 
+- 'original_id' : Original ID used in the source data (not standardized and may be different from node index)
+    - ex. 'BWM-DR01'
 - 'cell_type0' : Most general cell type
     - ex. 'SENSORY NEURONS'
 - 'cell_type1' : Second-most general cell type
@@ -26,3 +28,7 @@
     - ex. 1
 - 'synapse_type' : Gives the type of synapse for a particular edge
     - ex. 'chemical' or 'electrical'
+
+# Witvilet2020
+## Node Attributes
+See Wormwiring node attributes
