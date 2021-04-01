@@ -30,5 +30,21 @@
     - ex. 'chemical' or 'electrical'
 
 # Witvilet2020
+
+## Graph Attributes
+- 'microscopy_method' : type of microscopy used
+    - ex. 'sem' or 'tem'
+- 'age' : age of organism (hours)
+    - ex. 5
+- 'developmental_stage' : stage of development
+    - ex. 'L1'
+
 ## Node Attributes
 See Wormwiring node attributes
+
+## Edge Attributes
+- 'weight' : Number of synapses for a given edge between two neurons
+    - ex. 2
+- 'synapse_type' : Gives type of synapse for a particular edge
+    - ex. 'chemical' or 'electrical'
+
