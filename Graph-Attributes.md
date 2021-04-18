@@ -38,6 +38,8 @@
     - ex. 5
 - 'developmental_stage' : stage of development
     - ex. 'L1'
+- 'Sex' : Describes sex of animal 
+    - all animals are 'Hermaphrodite'
 
 ## Node Attributes
 See Wormwiring node attributes
