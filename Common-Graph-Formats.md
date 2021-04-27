@@ -9,6 +9,6 @@ To keep track of graph formats found online.
 - Originally stored in neuPrint
 - Has github-based python interface with neuPrint
 
-## Drosophila Adult Brain Sparse
+## Female Adult Drosophila Brain Sparse
 - Originally in catmaid
 
