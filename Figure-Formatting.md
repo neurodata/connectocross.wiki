@@ -16,4 +16,5 @@ I used bright (``sns.color_palette('bright')``) and transparent (``alpha=0.1``) 
 # Marker Shape
 - Male : triangle : ``marker="^"``
 - Hermaphrodite : circle : ``marker="o"``
+- Female : pentagon : ``marker="p"``
 - Unknown : square : ``marker="s"``
