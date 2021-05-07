@@ -50,3 +50,64 @@ See Wormwiring node attributes
 - 'synapse_type' : Gives type of synapse for a particular edge
     - ex. 'chemical' or 'electrical'
 
+# neuPrint
+
+## Graph Attributes
+- 'Title' : Contains info about graph
+    - "This neuPrint data is based on the FlyEM hemibrain dataset v1.2. The source data is abtained from the semibrain sample of sigle felmale fly. It produces a connectome consisting of reconstructed neuron morphologies and the chemical synapses between them. For more information, please check on the source website(https://www.janelia.org/project-team/flyem/hemibrain). In this file, we set unique bodyId as different nodes. For more information about the attributes in this file, please see the instruction file or check Graph Attributes on wiki."
+- 'Sex' : Describes sex of animal 
+    - The animal is 'Female'
+- 'Synapse Type' : Describes types of synapses contained in the graph
+    - All are 'Chemical' synapes.
+
+## Node Attributes
+- node index : Unique identifier for each node - In this graph, each node refer to bodyId in the source dataset. bodyId is the unique number for each distinct segment in neuPrint. A body is a segmentation piece with at least 1 synapse. type = int.
+    - ex. 106979579
+- 'instance' : String identifier for a neuron (if provided).
+    - ex. 'Franken1'
+- 'type' : Cell type name for given neuron (if provided).
+    - ex. 'CL304'
+- 'pre' : Number of pre-synaptic sites on the segment.
+    - ex. 3
+- 'post' : Number of post-synaptic sites on the segment.
+    - ex. 6
+- 'size' : Number of voxels in the body.
+    - ex. 97628357
+- 'status' : Reconstruction status for a neuron. By convention, we broadly consider proofread neurons as being “Traced”.
+    - ex. ‘Traced’
+- 'cropped' : Since datasets often involve a portion of a larger brain, cropped indicates that a significant portion of a neuron is cut-off by the dataset extents. By convention, all “Traced” neurons should be explicitly noted whether they are cropped or not.
+    - ex. 'True'
+- 'statusLabel' : A string indicating the status of the body in a previous version of the data.
+    - ex. 'Leaves'
+- 'cellBodyFiber' : Information on which cell body tract the neuron belongs to.
+    - ex. 'ADM04'
+- 'somaRadius' : Radius of cell body in pixels.
+    - ex. 301.0
+- 'somaLocation' : x, y, z coordinates in center of cell body.
+    - ex. [18418, 11024, 11376]
+- 'inputRois' : The name list of presynaptic sites.
+    - ex. ['AMMC', 'PENP', 'SAD']
+- 'outputRois' : The name list of postsynaptic sites.
+    - ex. ['AMMC', 'PENP', 'SAD']
+- 'roiInfo' :  A string in json format ({"roiA":{"pre":1,"post":2},...}) containing the number of presynaptic and postsynaptic sites in each brain region.
+    - ex. {'PENP': {'pre': 3, 'post': 4, 'downstream': 17, 'upstream': 4, 'mito': 2, 'mitotype1': 2}, 'SAD': {'pre': 3, 'post': 4, 'downstream': 17, 'upstream': 4, 'mito': 2, 'mitotype1': 2}, 'AMMC': {'pre': 3, 'post': 4, 'downstream': 17, 'upstream': 4, 'mito': 2, 'mitotype1': 2}}
+- 'roicounts_name' : The name of ROI that the node(segment) is in.
+    - ex. 'PENP'
+- 'roicounts_pre' : The number of presynaptic sites (t-bar) on a body.
+    - ex. 3
+- 'roicounts_post' : the number of postsynaptic sites (PSD) on a body.
+    - ex. 4
+- 'type_pre' : The type of the presynaptic site.
+    - ex. 'CL141'
+- 'instance_pre' : The instance of the presynaptic site.
+    - ex. 'CL141_L'
+- 'type_post' : The type of the postsynaptic site.
+    - ex. 'CL304'
+- 'instance_post' : The instance of the postsynaptic site.
+    - ex. 'CL304_R'
+
+## Edge Attributes
+- 'weight' : Indicates the number of synapese in a connection between two neurons.
+    - ex. 1
+- 'ROI' : There are 64 regions of interest (ROI). It indicates the ROI the synapese is in.
+    - ex. 'SAD'
